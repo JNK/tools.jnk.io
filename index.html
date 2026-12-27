@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dibby and Diffy: native Mac apps for databases and git changes</title>
+<meta name="description" content="Dibby is a fast, native Mac client for MySQL and Trino. Diffy is a fast Mac app for reviewing and committing git changes.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#d8d3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0f26" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://tools.jnk.io/">
+<link rel="icon" href="img/dibby.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.jnk.io/">
+<meta property="og:title" content="Dibby and Diffy: native Mac apps for databases and git changes">
+<meta property="og:description" content="A fast client for MySQL and Trino, and a fast way to review and commit changes.">
+<meta property="og:image" content="https://tools.jnk.io/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1 class="visually-hidden">Dibby and Diffy, two native Mac apps</h1>
+  <div class="worlds">
+    <section class="world moon" aria-labelledby="dibby-name">
+      <div class="sky">
+        <h2 id="dibby-name">Dibby</h2>
+        <p class="lead">A fast, native Mac client for MySQL and Trino.</p>
+        <p class="get"><a class="button" href="downloads/Dibby-1.0.2.zip" download>Download Dibby</a> <a class="more" href="#dibby">See what it does</a></p>
+        <p class="needs">1.0.2 for Apple silicon, macOS 15 or later</p>
+      </div>
+    </section>
+    <section class="world mars" aria-labelledby="diffy-name">
+      <div class="sky">
+        <h2 id="diffy-name">Diffy</h2>
+        <p class="lead">A fast, native Mac app for reviewing and committing git changes.</p>
+        <p class="get"><a class="button" href="downloads/Diffy-0.2.0.zip" download>Download Diffy</a> <a class="more" href="#diffy">See what it does</a></p>
+        <p class="needs">0.2.0 for macOS 26 or later, needs git</p>
+      </div>
+    </section>
+  </div>
+</header>
+
+<main>
+  <section class="app moon" id="dibby" aria-labelledby="dibby-title">
+    <div class="wrap">
+      <h2 id="dibby-title">See the rows before you change them</h2>
+      <p class="intro">Dibby shows what an UPDATE or DELETE would hit before it runs. The rest is built to keep you in the query: completion, formatting, snippets, and a shortcut for almost everything.</p>
+      <picture>
+        <source srcset="img/dibby-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="img/dibby-light.webp" width="2480" height="1520" alt="Dibby with a SQL query for weekly revenue per channel. Below it, the result as a line chart with one line each for app, store and web.">
+      </picture>
+      <dl>
+        <div><dt>Preview a write <kbd>⌥⌘↩</kbd></dt><dd>Lists the rows a statement would change, with the new values next to the old ones. On production connections it happens by itself.</dd></div>
+        <div><dt>Turn rows into a chart <kbd>⌃⌘G</kbd></dt><dd>Any table or result becomes a chart that fits its columns. Change the type, series and time steps from there.</dd></div>
+        <div><dt>Link tables <kbd>⌘L</kbd></dt><dd>Select a customer and the orders beside it follow. This also works between two different connections.</dd></div>
+        <div><dt>Jump anywhere <kbd>⌘K</kbd></dt><dd>Finds every table, column and console, and runs any command in the menus.</dd></div>
+        <div><dt>Keep queries in git</dt><dd>A project is a plain folder with your connections and consoles. Passwords stay in the Keychain, never in the folder.</dd></div>
+        <div><dt>Let agents read, not write</dt><dd>Agents on your Mac can query through Dibby over MCP, once you switch it on. Each write waits for your approval, with the SQL and the rows it hits.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="app mars" id="diffy" aria-labelledby="diffy-title">
+    <div class="wrap">
+      <h2 id="diffy-title">Read changes in the order they make sense</h2>
+      <p class="intro">Diffy puts entry points first, details later, and each test next to the code it covers. Look up the code around a change without leaving the diff, then stage and commit it.</p>
+      <picture>
+        <source srcset="img/diffy-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="img/diffy-light.webp" width="1916" height="1104" loading="lazy" alt="Diffy comparing a branch with main. The changed files are listed in reading order, and the diff marks the words that changed within each line.">
+      </picture>
+      <dl>
+        <div><dt>Step through changes <kbd>F7</kbd></dt><dd>Goes from one change to the next. Show them side by side or in one column, with the whole file if you want it.</dd></div>
+        <div><dt>Find the definition <kbd>⌘B</kbd></dt><dd>Opens the code behind a name beside the diff, and lists where it is used. Follows PHP and TypeScript imports; no language server needed.</dd></div>
+        <div><dt>Stage single lines <kbd>⌥⌘S</kbd></dt><dd>Stage a file, one change or only the lines you selected.</dd></div>
+        <div><dt>Fix an earlier commit <kbd>⌃⌘F</kbd></dt><dd>Shows which commit last touched the lines, and folds your fix into it.</dd></div>
+        <div><dt>Compare any branch <kbd>⌘J</kbd></dt><dd>Switch between worktrees and branches, and pick what to compare them with.</dd></div>
+        <div><dt>Leaves your files alone</dt><dd>Diffy never writes to your working files and never forces a push. Your hooks and commit signing run as usual.</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Unzip the download and move the app to Applications. Both are signed and notarized by Apple.</p>
+    <p><a href="downloads/Dibby-1.0.2.zip" download>Dibby 1.0.2</a> <a href="downloads/Diffy-0.2.0.zip" download>Diffy 0.2.0</a> <a href="https://github.com/JNK">JNK on GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>
