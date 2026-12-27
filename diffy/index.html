@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diffy: git diffs and reviews on the Mac</title>
+<meta name="description" content="A diff viewer that puts changes in the order they make sense. Review, stage and commit git changes, and review pull requests.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://tools.jnk.io/diffy/">
+<link rel="alternate" hreflang="en" href="https://tools.jnk.io/diffy/">
+<link rel="alternate" hreflang="de" href="https://tools.jnk.io/de/diffy/">
+<link rel="alternate" hreflang="x-default" href="https://tools.jnk.io/diffy/">
+<link rel="icon" href="/img/diffy.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://tools.jnk.io/diffy/">
+<meta property="og:title" content="Diffy: git diffs and reviews on the Mac">
+<meta property="og:description" content="A diff viewer that puts changes in the order they make sense. Review, stage and commit git changes, and review pull requests.">
+<meta property="og:image" content="https://tools.jnk.io/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css?v=3">
+<script src="/dots.js?v=3" defer></script>
+</head>
+<body id="top">
+<header class="top"><div class="wrap">
+  <a class="mark" href="/">JNK</a>
+  <nav aria-label="Main">
+    <a href="/dibby/">Dibby</a>
+    <a href="/diffy/" aria-current="page">Diffy</a>
+    <a href="/de/diffy/" hreflang="de" lang="de">Deutsch</a>
+  </nav>
+</div></header>
+<nav class="dots" aria-label="Sections">
+  <ol>
+    <li><a href="#top"><span>Diffy</span></a></li>
+    <li><a href="#read"><span>Reading</span></a></li>
+    <li><a href="#lookup"><span>Navigation</span></a></li>
+    <li><a href="#commit"><span>Commits</span></a></li>
+    <li><a href="#review"><span>Pull requests</span></a></li>
+    <li><a href="#places"><span>Branches</span></a></li>
+    <li><a href="#details"><span>Details</span></a></li>
+  </ol>
+</nav>
+
+<main>
+  <article class="tool diffy" aria-labelledby="diffy-title">
+    <div class="stage">
+      <div class="wrap">
+        <div class="head">
+          <img src="/img/diffy.svg" width="96" height="96" alt="">
+          <h1 id="diffy-title">Diffy</h1>
+          <p>A diff viewer that puts changes in the order they make sense.</p>
+          <div class="actions"><a class="button" href="/downloads/Diffy-0.3.0.zip" download>Download Diffy</a></div>
+        </div>
+        <picture>
+        <source srcset="/img/diffy-branch-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="/img/diffy-branch-light.webp" width="2480" height="1520" alt="Diffy comparing a branch with main. The files are listed with the entry point first and the test next to the code it covers. The diff is side by side.">
+      </picture>
+      </div>
+    </div>
+
+    <section class="group wrap" id="read" aria-labelledby="read-title">
+      <div class="lead">
+        <h2 id="read-title">Read changes like a story</h2>
+        <p>An alphabetical file list makes you jump around. Diffy sorts the files so that each one prepares you for the next.</p>
+      </div>
+      
+      <dl class="items">
+        <div><dt>Reading order <kbd>⇧⌘ E</kbd></dt><dd>Entry points such as controllers and commands first, the code behind them after, and each test next to the code it covers. A plain file tree is one key away.</dd></div>
+        <div><dt>Changed words </dt><dd>Within a changed line, the words that differ are marked.</dd></div>
+        <div><dt>Next change <kbd>F7</kbd></dt><dd>Go from one change to the next, and with ⌥⌘ and the arrows from file to file.</dd></div>
+        <div><dt>Side by side <kbd>⌘ U</kbd></dt><dd>Or in one column. Both stay fast in long files.</dd></div>
+        <div><dt>Whole file <kbd>⌘ E</kbd></dt><dd>Open the unchanged lines around a change with a click, or show the entire file.</dd></div>
+        <div><dt>Always current </dt><dd>Save a file in your editor and the diff follows.</dd></div>
+      </dl>
+    </section>
+
+    <section class="group wrap" id="lookup" aria-labelledby="lookup-title">
+      <div class="lead">
+        <h2 id="lookup-title">Look things up on the spot</h2>
+        <p>A change calls something you don't know. Open it beside the diff, then carry on where you were.</p>
+      </div>
+      <picture>
+        <source srcset="/img/diffy-definition-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="/img/diffy-definition-light.webp" width="1800" height="1103" alt="Diffy with a diff on the left and, beside it, the file that defines the method called in the change.">
+      </picture>
+      <dl class="items">
+        <div><dt>Definition <kbd>⌘ B</kbd></dt><dd>Command-click a name, or press the shortcut. If it was only found by name, Diffy says so.</dd></div>
+        <div><dt>Usages <kbd>⌥ F7</kbd></dt><dd>Lists where a name is used, and filters as you type.</dd></div>
+        <div><dt>Class or symbol <kbd>⌘ O</kbd></dt><dd>Jump to a class, method or constant by typing part of its name.</dd></div>
+        <div><dt>Files and text <kbd>⇧⌘ O</kbd></dt><dd>Find a file with letters left out, or search the text of all files with ⇧⌘ F.</dd></div>
+        <div><dt>Language servers </dt><dd>If you have one installed for PHP, TypeScript or JavaScript, Diffy asks it first. It runs in a sandbox and is never started from inside the project.</dd></div>
+        <div><dt>Back and forward </dt><dd>⌥⌘ with the left and right arrow, as in a browser.</dd></div>
+      </dl>
+    </section>
+
+    <section class="group wrap" id="commit" aria-labelledby="commit-title">
+      <div class="lead">
+        <h2 id="commit-title">Commit exactly what you mean</h2>
+        <p>The best moment to split a commit is while you read it.</p>
+      </div>
+      
+      <dl class="items">
+        <div><dt>Single lines <kbd>⌥⌘ S</kbd></dt><dd>Stage a change, or only the lines you selected. ⇧⌘ S takes the whole file.</dd></div>
+        <div><dt>Fix an earlier commit <kbd>⌃⌘ F</kbd></dt><dd>Diffy shows which commit last touched the lines and folds your fix into it.</dd></div>
+        <div><dt>Commit and push <kbd>⇧⌘ Return</kbd></dt><dd>Write the message with ⌘ K, then commit, or commit and push in one go.</dd></div>
+        <div><dt>Your git </dt><dd>Diffy runs the git you have, so hooks and commit signing work as in the terminal.</dd></div>
+        <div><dt>Hands off your files </dt><dd>Diffy never writes to your working files and never forces a push.</dd></div>
+      </dl>
+    </section>
+
+    <section class="group wrap" id="review" aria-labelledby="review-title">
+      <div class="lead">
+        <h2 id="review-title">Review where you can read</h2>
+        <p>Pull requests from Bitbucket Cloud open like any other comparison, with everything above still at hand.</p>
+      </div>
+      <picture>
+        <source srcset="/img/diffy-review-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="/img/diffy-review-light.webp" width="1800" height="1103" alt="A pull request in Diffy. A comment and its reply sit below the changed line they are about.">
+      </picture>
+      <dl class="items">
+        <div><dt>The list </dt><dd>Open pull requests with author, approvals and builds, next to your branches.</dd></div>
+        <div><dt>Threads in place </dt><dd>Read, answer and resolve them below the line they are about.</dd></div>
+        <div><dt>Drafts <kbd>⌥⌘ C</kbd></dt><dd>Comments wait on your Mac, survive a restart, and follow their line when the author pushes again.</dd></div>
+        <div><dt>One submit </dt><dd>Comment, approve or request changes. The button says exactly what will be posted.</dd></div>
+        <div><dt>Your token </dt><dd>It is kept in the Keychain. Nothing reaches Bitbucket that you didn't send.</dd></div>
+      </dl>
+    </section>
+
+    <section class="group wrap" id="places" aria-labelledby="places-title">
+      <div class="lead">
+        <h2 id="places-title">Everything you have checked out</h2>
+        <p>Work on several branches at once, and see them all in one window.</p>
+      </div>
+      
+      <dl class="items">
+        <div><dt>Worktrees and branches <kbd>⌘ J</kbd></dt><dd>One field switches between worktrees, local and remote branches and pull requests.</dd></div>
+        <div><dt>Pick the base </dt><dd>Compare a branch with whatever you like, not only with main.</dd></div>
+        <div><dt>One window per project <kbd>⌘ N</kbd></dt><dd>The projects window opens your recent ones.</dd></div>
+      </dl>
+    </section>
+
+    <section class="group wrap" id="details" aria-labelledby="details-title">
+      <div class="lead">
+        <h2 id="details-title">Details</h2>
+        <p><a class="get" href="/downloads/Diffy-0.3.0.zip" download>Download Diffy 0.3.0</a></p>
+      </div>
+      <dl class="spec">
+        <div><dt>Version</dt><dd>0.3.0</dd></div>
+        <div><dt>Works with</dt><dd>Any git repository, pull requests on Bitbucket Cloud</dd></div>
+        <div><dt>Needs</dt><dd>macOS 26 or later, git</dd></div>
+        <div><dt>Runs on</dt><dd>Apple silicon and Intel</dd></div>
+        <div><dt>Languages</dt><dd>English</dd></div>
+        <div><dt>Updates</dt><dd>Built in. For now they need GitHub's gh with access to the private repository</dd></div>
+      </dl>
+    </section>
+  </article>
+  <a class="other dibby" href="/dibby/"><span class="wrap"><img src="/img/dibby.svg" width="72" height="72" alt=""><strong>Dibby</strong> <span>A database client that shows you the rows before you change them.</span></span></a>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>To install, unzip the download and move the app to Applications. Both apps are signed and notarized by Apple.</p>
+    <p class="links"><a href="/downloads/Dibby-1.0.2.zip" download>Dibby 1.0.2</a> <a href="/downloads/Diffy-0.3.0.zip" download>Diffy 0.3.0</a> <a href="https://github.com/JNK">GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>

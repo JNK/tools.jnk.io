@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dibby: database client for the Mac</title>
+<meta name="description" content="A database client that shows you the rows before you change them. Database client for MySQL and Trino, with PostgreSQL in the next release.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://tools.jnk.io/dibby/">
+<link rel="alternate" hreflang="en" href="https://tools.jnk.io/dibby/">
+<link rel="alternate" hreflang="de" href="https://tools.jnk.io/de/dibby/">
+<link rel="alternate" hreflang="x-default" href="https://tools.jnk.io/dibby/">
+<link rel="icon" href="/img/dibby.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://tools.jnk.io/dibby/">
+<meta property="og:title" content="Dibby: database client for the Mac">
+<meta property="og:description" content="A database client that shows you the rows before you change them. Database client for MySQL and Trino, with PostgreSQL in the next release.">
+<meta property="og:image" content="https://tools.jnk.io/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css?v=3">
+<script src="/dots.js?v=3" defer></script>
+</head>
+<body id="top">
+<header class="top"><div class="wrap">
+  <a class="mark" href="/">JNK</a>
+  <nav aria-label="Main">
+    <a href="/dibby/" aria-current="page">Dibby</a>
+    <a href="/diffy/">Diffy</a>
+    <a href="/de/dibby/" hreflang="de" lang="de">Deutsch</a>
+  </nav>
+</div></header>
+<nav class="dots" aria-label="Sections">
+  <ol>
+    <li><a href="#top"><span>Dibby</span></a></li>
+    <li><a href="#write"><span>Writing</span></a></li>
+    <li><a href="#query"><span>Queries</span></a></li>
+    <li><a href="#rows"><span>Rows</span></a></li>
+    <li><a href="#charts"><span>Charts</span></a></li>
+    <li><a href="#schema"><span>Schema</span></a></li>
+    <li><a href="#projects"><span>Projects</span></a></li>
+    <li><a href="#details"><span>Details</span></a></li>
+  </ol>
+</nav>
+
+<main>
+  <article class="tool dibby" aria-labelledby="dibby-title">
+    <div class="stage">
+      <div class="wrap">
+        <div class="head">
+          <img src="/img/dibby.svg" width="96" height="96" alt="">
+          <h1 id="dibby-title">Dibby</h1>
+          <p>A database client that shows you the rows before you change them.</p>
+          <div class="actions"><a class="button" href="/downloads/Dibby-1.0.2.zip" download>Download Dibby</a></div>
+        </div>
+        <picture>
+        <source srcset="/img/dibby-linked-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="/img/dibby-linked-light.webp" width="2480" height="1520" alt="Dibby with two tables side by side. A customer is selected on the left, and the table on the right shows only that customer&#x27;s orders.">
+      </picture>
+      </div>
+    </div>
+
+    <section class="group wrap" id="write" aria-labelledby="write-title">
+      <div class="lead">
+        <h2 id="write-title">Change data without surprises</h2>
+        <p>The dangerous part of a database client is the moment you press Run. Dibby puts a look at the data in front of it.</p>
+      </div>
+      <picture>
+        <source srcset="/img/dibby-preview-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="/img/dibby-preview-light.webp" width="1800" height="1103" alt="An UPDATE statement in Dibby. Below it, the five products it would change, with new and current prices, and the note that nothing was changed.">
+      </picture>
+      <dl class="items">
+        <div><dt>Preview <kbd>⌥⌘ Return</kbd></dt><dd>See the rows an UPDATE or DELETE would hit, and for an UPDATE the new values beside the old row. It lists up to 200 rows, and the count is always complete.</dd></div>
+        <div><dt>Production mode </dt><dd>Mark a connection as production and it turns red, starts with manual commit, and previews every UPDATE and DELETE by itself.</dd></div>
+        <div><dt>Read-only connections <kbd>⇧⌘ L</kbd></dt><dd>They refuse writes. You decide whether they can be unlocked for a while.</dd></div>
+        <div><dt>Edits you can review <kbd>⌘ S</kbd></dt><dd>Edit cells, add and delete rows right in the table. They are collected, and you review them before they are submitted.</dd></div>
+        <div><dt>Transactions <kbd>⌥⌘ T</kbd></dt><dd>Switch a console to manual, look at the result, then commit or roll back.</dd></div>
+        <div><dt>Import in one piece <kbd>⇧⌘ I</kbd></dt><dd>Read CSV, JSON and Excel files into a table. Either all rows arrive or none, and an error names the row.</dd></div>
+      </dl>
+    </section>
+
+    <section class="group wrap" id="query" aria-labelledby="query-title">
+      <div class="lead">
+        <h2 id="query-title">Stay in the query</h2>
+        <p>The console is where the day goes. These keep you typing.</p>
+      </div>
+      
+      <dl class="items">
+        <div><dt>Variables </dt><dd>Write :name or ${name} in a query and Dibby asks for the value when you run it. The last ones are filled in again.</dd></div>
+        <div><dt>Run just a part <kbd>⌘ Return</kbd></dt><dd>If a statement contains other queries, Dibby asks which one to run and adds the table expressions it needs.</dd></div>
+        <div><dt>Snippets <kbd>⌘ J</kbd></dt><dd>Type a short name, press Tab, and fill in the blanks. Add your own, or share them in a project.</dd></div>
+        <div><dt>Structure <kbd>⌘ 4</kbd></dt><dd>A long console becomes a list of its statements, named by the comment above each one.</dd></div>
+        <div><dt>Formatting <kbd>⌥⌘ L</kbd></dt><dd>Format SQL by your own rules, or by the rules of the project.</dd></div>
+        <div><dt>Query log <kbd>⌘ Y</kbd></dt><dd>Everything that was sent to a server, with duration and row counts. Search it, or sort by the slowest.</dd></div>
+      </dl>
+    </section>
+
+    <section class="group wrap" id="rows" aria-labelledby="rows-title">
+      <div class="lead">
+        <h2 id="rows-title">Follow the data</h2>
+        <p>Rows are rarely interesting alone. Dibby connects them to what belongs to them.</p>
+      </div>
+      
+      <dl class="items">
+        <div><dt>Linked tables <kbd>⌘ L</kbd></dt><dd>Select a customer and the orders beside it follow, even on another connection. Dibby suggests links from foreign keys and column names.</dd></div>
+        <div><dt>Saved views <kbd>⌥⌘ S</kbd></dt><dd>Keep a layout with its tables, filters, sorting and links, and open it again with one key.</dd></div>
+        <div><dt>Filter by value <kbd>⌥⌘ V</kbd></dt><dd>Each filter lists the most frequent values of its column with their counts. Pick some, or leave them out.</dd></div>
+        <div><dt>Compare rows <kbd>⌘ D</kbd></dt><dd>Put two results against each other, matched by key. Changed cells show the old and the new value.</dd></div>
+        <div><dt>Transpose <kbd>⌃⌘ T</kbd></dt><dd>Turn rows into columns when a table is wider than your screen.</dd></div>
+        <div><dt>Export <kbd>⇧⌘ S</kbd></dt><dd>CSV, Excel, JSON or INSERT statements, with the columns you choose and a preview. Several tables at once work too.</dd></div>
+      </dl>
+    </section>
+
+    <section class="group wrap" id="charts" aria-labelledby="charts-title">
+      <div class="lead">
+        <h2 id="charts-title">See the shape of a result</h2>
+        <p>One shortcut turns rows into a chart and back. No export to a spreadsheet in between.</p>
+      </div>
+      <picture>
+        <source srcset="/img/dibby-chart-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="/img/dibby-chart-light.webp" width="1800" height="1103" alt="A query for weekly revenue in Dibby, with its result as a line chart for app, store and web.">
+      </picture>
+      <dl class="items">
+        <div><dt>Fits by itself <kbd>⌃⌘ G</kbd></dt><dd>A line over time, bars for categories, one series for each value of a text column.</dd></div>
+        <div><dt>All rows, not just the loaded ones </dt><dd>Let the server group the whole table, with your filters applied.</dd></div>
+        <div><dt>No second axis </dt><dd>Values of very different size get a chart each, one under the other. Copy the image or save it as PNG or PDF.</dd></div>
+      </dl>
+    </section>
+
+    <section class="group wrap" id="schema" aria-labelledby="schema-title">
+      <div class="lead">
+        <h2 id="schema-title">Understand the database</h2>
+        <p>For the first day with an unknown schema, and for the bad day on production.</p>
+      </div>
+      
+      <dl class="items">
+        <div><dt>Go to anything <kbd>⌘ K</kbd></dt><dd>One field finds every table, column, console, view and command.</dd></div>
+        <div><dt>Diagrams <kbd>⇧⌘ D</kbd></dt><dd>Tables and their foreign keys as a picture you can walk through with the arrow keys.</dd></div>
+        <div><dt>Compare schemas </dt><dd>Find what differs between two databases, also on different servers, and get the script that makes them alike. Running it is up to you. MySQL only.</dd></div>
+        <div><dt>Server activity <kbd>⌥⌘ A</kbd></dt><dd>Who runs what, for how long, and who blocks whom. Stop a query or a connection from there. MySQL only.</dd></div>
+      </dl>
+    </section>
+
+    <section class="group wrap" id="projects" aria-labelledby="projects-title">
+      <div class="lead">
+        <h2 id="projects-title">Share queries, keep secrets</h2>
+        <p>A Dibby project is a folder. Put it under git and your team has the same connections and queries.</p>
+      </div>
+      
+      <dl class="items">
+        <div><dt>Plain files </dt><dd>Consoles are .sql files, sorted by connection. Changes from a pull or another branch show up by themselves.</dd></div>
+        <div><dt>Commit from Dibby <kbd>⌥⌘ K</kbd></dt><dd>See what changed, write a message, commit and push. Dibby only ever commits files of the project.</dd></div>
+        <div><dt>Passwords stay out </dt><dd>They are kept in the Keychain. If the address of a connection changes in the file, Dibby asks before it sends the password there.</dd></div>
+        <div><dt>Agents that ask </dt><dd>Switch on the MCP server and agents on your Mac can read through the connections you allow. Each write opens a window with the SQL and the rows it hits, and waits for you.</dd></div>
+      </dl>
+    </section>
+
+    <section class="group wrap" id="details" aria-labelledby="details-title">
+      <div class="lead">
+        <h2 id="details-title">Details</h2>
+        <p><a class="get" href="/downloads/Dibby-1.0.2.zip" download>Download Dibby 1.0.2</a></p>
+      </div>
+      <dl class="spec">
+        <div><dt>Version</dt><dd>1.0.2</dd></div>
+        <div><dt>Connects to</dt><dd>MySQL, Trino, and MySQL through Grafana (read-only)</dd></div>
+        <div><dt>Next release</dt><dd>PostgreSQL</dd></div>
+        <div><dt>Needs</dt><dd>Apple silicon, macOS 15 or later</dd></div>
+        <div><dt>Languages</dt><dd>English, German</dd></div>
+        <div><dt>Updates</dt><dd>Built in, installed when you quit. For now they need a GitHub token with access to the private repository</dd></div>
+      </dl>
+    </section>
+  </article>
+  <a class="other diffy" href="/diffy/"><span class="wrap"><img src="/img/diffy.svg" width="72" height="72" alt=""><strong>Diffy</strong> <span>A diff viewer that puts changes in the order they make sense.</span></span></a>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>To install, unzip the download and move the app to Applications. Both apps are signed and notarized by Apple.</p>
+    <p class="links"><a href="/downloads/Dibby-1.0.2.zip" download>Dibby 1.0.2</a> <a href="/downloads/Diffy-0.3.0.zip" download>Diffy 0.3.0</a> <a href="https://github.com/JNK">GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>

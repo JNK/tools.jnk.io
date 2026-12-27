@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JNK: native Mac-Werkzeuge für Entwickler</title>
+<meta name="description" content="JNK macht native Mac-Werkzeuge für Entwickler: Dibby, einen Datenbank-Client für MySQL und Trino, und Diffy zum Prüfen und Committen von Git-Änderungen.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://tools.jnk.io/de/">
+<link rel="alternate" hreflang="en" href="https://tools.jnk.io/">
+<link rel="alternate" hreflang="de" href="https://tools.jnk.io/de/">
+<link rel="alternate" hreflang="x-default" href="https://tools.jnk.io/">
+<link rel="icon" href="/img/dibby.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://tools.jnk.io/de/">
+<meta property="og:title" content="JNK: native Mac-Werkzeuge für Entwickler">
+<meta property="og:description" content="JNK macht native Mac-Werkzeuge für Entwickler: Dibby, einen Datenbank-Client für MySQL und Trino, und Diffy zum Prüfen und Committen von Git-Änderungen.">
+<meta property="og:image" content="https://tools.jnk.io/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css?v=3">
+<script src="/dots.js?v=3" defer></script>
+</head>
+<body id="top">
+<header class="top"><div class="wrap">
+  <a class="mark" href="/de/">JNK</a>
+  <nav aria-label="Hauptnavigation">
+    <a href="/de/dibby/">Dibby</a>
+    <a href="/de/diffy/">Diffy</a>
+    <a href="/" hreflang="en" lang="en">English</a>
+  </nav>
+</div></header>
+<nav class="dots" aria-label="Abschnitte">
+  <ol>
+    <li><a href="#top"><span>Start</span></a></li>
+    <li><a href="#tools"><span>Werkzeuge</span></a></li>
+    <li><a href="#dibby"><span>Dibby</span></a></li>
+    <li><a href="#diffy"><span>Diffy</span></a></li>
+    <li><a href="#values"><span>Werte</span></a></li>
+  </ol>
+</nav>
+
+<main>
+  <section class="opening wrap">
+    <h1>JNK macht native Mac-Werkzeuge für Entwickler.</h1>
+    <p>Ein Software-Studio mit bisher zwei Werkzeugen: eins für die Datenbank, eins für den Diff. Beide sind schnell und für die Tastatur gemacht.</p>
+  </section>
+
+  <section class="index wrap" id="tools" aria-label="Werkzeuge">
+    <ul>
+      <li>
+        <img src="/img/dibby.svg" width="56" height="56" alt="">
+        <h2><a href="/de/dibby/">Dibby</a></h2>
+        <p>Datenbank-Client für MySQL und Trino, ab der nächsten Version auch für PostgreSQL</p>
+        <a class="get" href="/downloads/Dibby-1.0.2.zip" download aria-label="Dibby 1.0.2 laden">1.0.2 laden</a>
+      </li>
+      <li>
+        <img src="/img/diffy.svg" width="56" height="56" alt="">
+        <h2><a href="/de/diffy/">Diffy</a></h2>
+        <p>Git-Änderungen prüfen, stagen und committen, dazu Pull Requests reviewen</p>
+        <a class="get" href="/downloads/Diffy-0.3.0.zip" download aria-label="Diffy 0.3.0 laden">0.3.0 laden</a>
+      </li>
+    </ul>
+  </section>
+
+  <article class="tool dibby" id="dibby" aria-labelledby="dibby-title">
+    <div class="stage">
+      <div class="wrap">
+        <div class="head">
+          <img src="/img/dibby.svg" width="96" height="96" alt="">
+          <h2 id="dibby-title">Dibby</h2>
+          <p>Ein Datenbank-Client, der dir die Zeilen zeigt, bevor du sie änderst.</p>
+          <div class="actions"><a class="button" href="/downloads/Dibby-1.0.2.zip" download>Dibby laden</a><a class="more-link" href="/de/dibby/">Alle Funktionen</a></div>
+        </div>
+        <picture>
+        <source srcset="/img/dibby-linked-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="/img/dibby-linked-light.webp" width="2480" height="1520" alt="Dibby mit zwei Tabellen nebeneinander. Links ist eine Kundin ausgewählt, rechts stehen nur ihre Bestellungen.">
+      </picture>
+      </div>
+    </div>
+    <div class="wrap">
+      <section class="feature">
+        <div>
+          <h3>Erst ansehen, dann schreiben</h3>
+          <p>Dibby listet die Zeilen auf, die ein UPDATE oder DELETE treffen würde, mit den neuen Werten neben den alten. Geändert wird erst, wenn du es ausführst.</p><p class="keys"><kbd>⌥⌘ Return</kbd></p>
+        </div>
+        <picture>
+        <source srcset="/img/dibby-preview-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="/img/dibby-preview-light.webp" width="1800" height="1103" alt="Ein UPDATE in Dibby. Darunter die fünf Produkte, die es ändern würde, mit neuem und aktuellem Preis und dem Hinweis, dass nichts geändert wurde.">
+      </picture>
+      </section>
+      <section class="feature">
+        <div>
+          <h3>Aus jedem Ergebnis ein Diagramm</h3>
+          <p>Dibby wählt ein Diagramm, das zu den Spalten passt. Typ, Reihen und Zeitschritte änderst du von dort aus, oder du gehst zurück zu den Zeilen.</p><p class="keys"><kbd>⌃⌘ G</kbd></p>
+        </div>
+        <picture>
+        <source srcset="/img/dibby-chart-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="/img/dibby-chart-light.webp" width="1800" height="1103" alt="Eine Abfrage zum Umsatz pro Woche in Dibby, das Ergebnis als Liniendiagramm für App, Laden und Web.">
+      </picture>
+      </section>
+      <p class="onward"><a href="/de/dibby/">Alles, was Dibby kann</a></p>
+    </div>
+  </article>
+
+  <article class="tool diffy" id="diffy" aria-labelledby="diffy-title">
+    <div class="stage">
+      <div class="wrap">
+        <div class="head">
+          <img src="/img/diffy.svg" width="96" height="96" alt="">
+          <h2 id="diffy-title">Diffy</h2>
+          <p>Ein Diff-Viewer, der Änderungen in eine sinnvolle Reihenfolge bringt.</p>
+          <div class="actions"><a class="button" href="/downloads/Diffy-0.3.0.zip" download>Diffy laden</a><a class="more-link" href="/de/diffy/">Alle Funktionen</a></div>
+        </div>
+        <picture>
+        <source srcset="/img/diffy-branch-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="/img/diffy-branch-light.webp" width="2480" height="1520" alt="Diffy vergleicht einen Branch mit main. In der Dateiliste steht der Einstiegspunkt zuerst und der Test direkt beim Code, den er prüft. Der Diff ist zweispaltig.">
+      </picture>
+      </div>
+    </div>
+    <div class="wrap">
+      <section class="feature">
+        <div>
+          <h3>Pull Requests aus Bitbucket reviewen</h3>
+          <p>Lies die Diskussionen direkt unter ihren Zeilen und antworte dort. Neue Kommentare bleiben als Entwürfe auf deinem Mac, bis du das Review abschickst.</p>
+        </div>
+        <picture>
+        <source srcset="/img/diffy-review-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="/img/diffy-review-light.webp" width="1800" height="1103" alt="Ein Pull Request in Diffy. Ein Kommentar und die Antwort stehen direkt unter der Zeile, um die es geht.">
+      </picture>
+      </section>
+      <section class="feature">
+        <div>
+          <h3>Nachschlagen, ohne den Diff zu verlassen</h3>
+          <p>Diffy öffnet die Definition eines Namens neben der Änderung und listet alle Verwendungen auf. Wurde ein Treffer nur über den Namen gefunden, steht das dabei.</p><p class="keys"><kbd>⌘ B</kbd> <kbd>⌥ F7</kbd></p>
+        </div>
+        <picture>
+        <source srcset="/img/diffy-definition-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="/img/diffy-definition-light.webp" width="1800" height="1103" alt="Diffy mit einem Diff links und daneben der Datei, in der die aufgerufene Methode definiert ist.">
+      </picture>
+      </section>
+      <p class="onward"><a href="/de/diffy/">Alles, was Diffy kann</a></p>
+    </div>
+  </article>
+
+  <section class="values wrap" id="values" aria-labelledby="values-title">
+    <h2 id="values-title">Was jedes Werkzeug können muss</h2>
+    <ul>
+      <li><h3>Zeigen, bevor etwas passiert</h3><p>Ein Werkzeug soll sagen, was es gleich tut, solange du noch Nein sagen kannst. Dibby zeigt vor dem Schreiben die betroffenen Zeilen. Diffy schreibt auf den Knopf, wie viele Kommentare es abschickt.</p></li>
+      <li><h3>Deine Daten bleiben deine</h3><p>Keine Analyse und kein JNK-Konto. Die Apps sprechen mit den Servern, mit denen du sie verbindest, und für Updates mit GitHub. Passwörter und Tokens liegen im Schlüsselbund.</p></li>
+      <li><h3>Für den Mac gemacht</h3><p>In Swift geschrieben, mit Apples eigenen Frameworks. Ohne Web-Ansichten und ohne fremden Code. So bleiben die Apps klein und fühlen sich an wie der Rest deines Macs.</p></li>
+      <li><h3>Tempo gehört dazu</h3><p>Warten reißt aus dem Gedanken. Diffy zeigt, wie lange jeder Diff geladen hat, und Dibby, wie lange jede Abfrage lief. So kann sich nichts Langsames verstecken.</p></li>
+      <li><h3>Hände auf der Tastatur</h3><p>Was du oft tust, hat ein Tastenkürzel, und es steht im Menü. Dibbys Kürzel funktionieren auf deutschen und US-Tastaturen.</p></li>
+      <li><h3>Mitspielen statt bestimmen</h3><p>Beide Apps nutzen dein eigenes git, mit deinen Hooks und Signaturen. Ein Dibby-Projekt ist ein Ordner mit einfachen Dateien, die du auch ohne Dibby lesen, verschieben und committen kannst.</p></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Zum Installieren den Download entpacken und die App in den Ordner Programme bewegen. Beide Apps sind signiert und von Apple beglaubigt.</p>
+    <p class="links"><a href="/downloads/Dibby-1.0.2.zip" download>Dibby 1.0.2</a> <a href="/downloads/Diffy-0.3.0.zip" download>Diffy 0.3.0</a> <a href="https://github.com/JNK">GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>
