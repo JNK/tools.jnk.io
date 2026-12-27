@@ -8,7 +8,7 @@ from html import escape
 
 ROOT = pathlib.Path(__file__).parent
 SITE = "https://tools.jnk.io"
-VERSION = {"dibby": "1.0.2", "diffy": "0.3.0"}
+VERSION = {"dibby": "1.1.0", "diffy": "0.3.0"}
 NAME = {"dibby": "Dibby", "diffy": "Diffy"}
 LANG = "en"
 
@@ -37,7 +37,7 @@ TAGLINE = {
     "diffy": T("A diff viewer that puts changes in the order they make sense.", "Ein Diff-Viewer, der Änderungen in eine sinnvolle Reihenfolge bringt."),
 }
 SUMMARY = {
-    "dibby": T("Database client for MySQL and Trino, with PostgreSQL in the next release", "Datenbank-Client für MySQL und Trino, ab der nächsten Version auch für PostgreSQL"),
+    "dibby": T("Database client for MySQL, PostgreSQL and Trino", "Datenbank-Client für MySQL, PostgreSQL und Trino"),
     "diffy": T("Review, stage and commit git changes, and review pull requests", "Git-Änderungen prüfen, stagen und committen, dazu Pull Requests reviewen"),
 }
 DOWNLOAD = T("Download", "Laden:")
@@ -53,8 +53,7 @@ HERO = {"dibby": "linked", "diffy": "branch"}
 SPEC = {
     "dibby": [
         (T("Version", "Version"), VERSION["dibby"]),
-        (T("Connects to", "Verbindet mit"), T("MySQL, Trino, and MySQL through Grafana (read-only)", "MySQL, Trino und MySQL über Grafana (nur lesend)")),
-        (T("Next release", "Nächste Version"), "PostgreSQL"),
+        (T("Connects to", "Verbindet mit"), T("MySQL, PostgreSQL, Trino, and MySQL through Grafana (read-only)", "MySQL, PostgreSQL, Trino und MySQL über Grafana (nur lesend)")),
         (T("Needs", "Benötigt"), T("Apple silicon, macOS 15 or later", "Apple-Chip, macOS 15 oder neuer")),
         (T("Languages", "Sprachen"), T("English, German", "Deutsch, Englisch")),
         (T("Updates", "Updates"), T("Built in, installed when you quit. For now they need a GitHub token with access to the private repository", "Eingebaut, installiert beim Beenden. Brauchen vorerst ein GitHub-Token mit Zugriff auf das private Repository")),
@@ -137,7 +136,7 @@ GROUPS = {"dibby": [
         (T("Go to anything", "Überall hin"), T("One field finds every table, column, console, view and command.", "Ein Feld findet jede Tabelle, Spalte, Konsole, Ansicht und jeden Befehl."), "⌘ K"),
         (T("Diagrams", "Diagramme der Tabellen"), T("Tables and their foreign keys as a picture you can walk through with the arrow keys.", "Tabellen und ihre Fremdschlüssel als Bild, durch das du mit den Pfeiltasten gehst."), "⇧⌘ D"),
         (T("Compare schemas", "Schemas vergleichen"), T("Find what differs between two databases, also on different servers, and get the script that makes them alike. Running it is up to you. MySQL only.", "Findet Unterschiede zwischen zwei Datenbanken, auch auf verschiedenen Servern, und schreibt das Skript zum Angleichen. Ausführen musst du es selbst. Nur für MySQL."), ""),
-        (T("Server activity", "Serveraktivität"), T("Who runs what, for how long, and who blocks whom. Stop a query or a connection from there. MySQL only.", "Wer führt was aus, wie lange, und wer blockiert wen. Abfragen und Verbindungen kannst du dort stoppen. Nur für MySQL."), "⌥⌘ A"),
+        (T("Server activity", "Serveraktivität"), T("Who runs what, for how long, and who blocks whom. Stop a query or a connection from there. MySQL and PostgreSQL.", "Wer führt was aus, wie lange, und wer blockiert wen. Abfragen und Verbindungen kannst du dort stoppen. Für MySQL und PostgreSQL."), "⌥⌘ A"),
     ]),
     ("projects", T("Projects", "Projekte"), T("Share queries, keep secrets", "Abfragen teilen, Geheimnisse behalten"),
      T("A Dibby project is a folder. Put it under git and your team has the same connections and queries.", "Ein Dibby-Projekt ist ein Ordner. Leg ihn unter git ab, und dein Team hat dieselben Verbindungen und Abfragen."), None, [
@@ -307,7 +306,7 @@ def main_page():
 """
     values = "".join(f"\n      <li><h3>{t}</h3><p>{p}</p></li>" for t, p in VALUES)
     page("", T("JNK: native Mac tools for developers", "JNK: native Mac-Werkzeuge für Entwickler"),
-         T("JNK makes native Mac tools for developers: Dibby, a database client for MySQL and Trino, and Diffy, for reviewing and committing git changes.", "JNK macht native Mac-Werkzeuge für Entwickler: Dibby, einen Datenbank-Client für MySQL und Trino, und Diffy zum Prüfen und Committen von Git-Änderungen."),
+         T("JNK makes native Mac tools for developers: Dibby, a database client for MySQL, PostgreSQL and Trino, and Diffy, for reviewing and committing git changes.", "JNK macht native Mac-Werkzeuge für Entwickler: Dibby, einen Datenbank-Client für MySQL, PostgreSQL und Trino, und Diffy zum Prüfen und Committen von Git-Änderungen."),
          "dibby", DOTS_HOME, f"""  <section class="opening wrap">
     <h1>{T("JNK makes native Mac tools for developers.", "JNK macht native Mac-Werkzeuge für Entwickler.")}</h1>
     <p>{T("A software studio with two tools so far: one for the database, one for the diff. Both are fast and made for the keyboard.", "Ein Software-Studio mit bisher zwei Werkzeugen: eins für die Datenbank, eins für den Diff. Beide sind schnell und für die Tastatur gemacht.")}</p>
