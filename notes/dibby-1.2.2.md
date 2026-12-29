@@ -1,3 +1,6 @@
+**New in 1.2.2**
+- **A new start window:** a sheep above the sea now greets you.
+
 **New in 1.2.1**
 - **Updates without a token:** they now come from tools.jnk.io.
 - **Beta channel:** choose it in "Check for Updates…" to get new versions first, from GitHub. For now it needs a GitHub token.

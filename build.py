@@ -10,7 +10,7 @@ from html import escape
 
 ROOT = pathlib.Path(__file__).parent
 SITE = "https://tools.jnk.io"
-VERSION = {"dibby": "1.2.1", "diffy": "0.6.0"}
+VERSION = {"dibby": "1.2.2", "diffy": "0.6.0"}
 NAME = {"dibby": "Dibby", "diffy": "Diffy"}
 ICON = {"dibby": "/img/dibby.svg", "diffy": "/img/diffy.png"}
 LANG = "en"
@@ -48,6 +48,7 @@ SHOTS = {
     "linked": ("dibby-linked", T("Dibby with two tables side by side. A customer is selected on the left, and the table on the right shows only that customer's orders.", "Dibby mit zwei Tabellen nebeneinander. Links ist eine Kundin ausgewählt, rechts stehen nur ihre Bestellungen.")),
     "preview": ("dibby-preview", T("An UPDATE statement in Dibby. Below it, the five products it would change, with new and current prices, and the note that nothing was changed.", "Ein UPDATE in Dibby. Darunter die fünf Produkte, die es ändern würde, mit neuem und aktuellem Preis und dem Hinweis, dass nichts geändert wurde.")),
     "chart": ("dibby-chart", T("A query for weekly revenue in Dibby, with its result as a line chart for app, store and web.", "Eine Abfrage zum Umsatz pro Woche in Dibby, das Ergebnis als Liniendiagramm für App, Laden und Web.")),
+    "notebook": ("dibby-notebook", T("A notebook in Dibby titled “What does a new customer cost?”. A short query joins sign-ups from the shop with spending from the ads database, and a line chart shows the cost per month for search, social and video.", "Ein Notebook in Dibby mit dem Titel „What does a new customer cost?“. Eine kurze Abfrage verbindet Anmeldungen aus dem Shop mit Ausgaben aus der Werbedatenbank, ein Liniendiagramm zeigt die Kosten pro Monat für Suche, Social und Video.")),
     "branch": ("diffy-branch", T("Diffy comparing a branch with main. The files are listed with the entry point first and the test next to the code it covers. The diff is side by side.", "Diffy vergleicht einen Branch mit main. In der Dateiliste steht der Einstiegspunkt zuerst und der Test direkt beim Code, den er prüft. Der Diff ist zweispaltig.")),
     "review": ("diffy-review", T("A pull request in Diffy. A comment and its reply sit below the changed line they are about.", "Ein Pull Request in Diffy. Ein Kommentar und die Antwort stehen direkt unter der Zeile, um die es geht.")),
     "definition": ("diffy-definition", T("Diffy with a diff on the left and, beside it, the file that defines the method called in the change.", "Diffy mit einem Diff links und daneben der Datei, in der die aufgerufene Methode definiert ist.")),
@@ -75,6 +76,7 @@ SPEC = {
 
 FEATURED = {
     "dibby": [
+        (T("One notebook, all your databases", "Ein Notebook, alle Datenbanken"), T("Sign-ups in one database, ad spending in another? Query both, join the results on your Mac and put the chart next to your notes. A notebook is a Markdown file, so your team can read it and git can track it.", "Anmeldungen in der einen Datenbank, Werbeausgaben in der anderen? Frag beide ab, verbinde die Ergebnisse auf deinem Mac und stell das Diagramm neben deine Notizen. Ein Notebook ist eine Markdown-Datei: Dein Team kann es lesen, und git verfolgt jede Änderung."), ["⌃⌘ N"], "notebook"),
         (T("Try a write first", "Erst ansehen, dann schreiben"), T("Dibby lists the rows an UPDATE or DELETE would hit, with the new values next to the old ones. Nothing has changed until you run it.", "Dibby listet die Zeilen auf, die ein UPDATE oder DELETE treffen würde, mit den neuen Werten neben den alten. Geändert wird erst, wenn du es ausführst."), ["⌥⌘ Return"], "preview"),
         (T("Turn any result into a chart", "Aus jedem Ergebnis ein Diagramm"), T("Dibby picks a chart that fits the columns. Change the type, the series and the time steps from there, or go back to the rows.", "Dibby wählt ein Diagramm, das zu den Spalten passt. Typ, Reihen und Zeitschritte änderst du von dort aus, oder du gehst zurück zu den Zeilen."), ["⌃⌘ G"], "chart"),
     ],
@@ -120,7 +122,7 @@ GROUPS = {"dibby": [
         (T("Query log", "Abfrageprotokoll"), T("Everything that was sent to a server, with duration and row counts. Search it, or sort by the slowest.", "Alles, was an einen Server ging, mit Dauer und Zeilenzahl. Durchsuchbar, und sortierbar nach den langsamsten."), "⌘ Y"),
     ]),
     ("notebooks", T("Notebooks", "Notebooks"), T("Keep the whole analysis on one page", "Die ganze Analyse auf einer Seite"),
-     T("Some questions take more than one query, and more than one server. A notebook holds the text, the SQL and the results together.", "Manche Fragen brauchen mehr als eine Abfrage und mehr als einen Server. Ein Notebook hält Text, SQL und Ergebnisse zusammen."), None, [
+     T("Some questions take more than one query, and more than one server. A notebook holds the text, the SQL and the results together.", "Manche Fragen brauchen mehr als eine Abfrage und mehr als einen Server. Ein Notebook hält Text, SQL und Ergebnisse zusammen."), "notebook", [
         (T("Text, SQL and charts", "Text, SQL und Diagramme"), T("Every block has its own connection. The notebook is a Markdown file in your project. It only reads, and nothing runs until you say so.", "Jeder Block hat seine eigene Verbindung. Das Notebook ist eine Markdown-Datei in deinem Projekt. Es liest nur, und nichts läuft von selbst los."), "⌃⌘ N"),
         (T("Link data sources", "Datenquellen verknüpfen"), T("Use the values of one result in a query on another server, or join both results on your Mac.", "Nutz die Werte eines Ergebnisses in einer Abfrage auf einem anderen Server, oder verbinde beide Ergebnisse mit einem Join auf deinem Mac."), "⌘ L"),
         (T("Scripts", "Skripte"), T("A few lines of JavaScript turn rows into other rows. A script sees only the rows and inputs of the notebook, no files and no network.", "Ein paar Zeilen JavaScript machen aus Zeilen andere Zeilen. Ein Skript sieht nur die Zeilen und Eingaben des Notebooks, keine Dateien und kein Netzwerk."), ""),
