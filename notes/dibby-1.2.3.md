@@ -1,3 +1,6 @@
+**New in 1.2.3**
+- **A new icon:** the sheep from the start window. It is also clearer at small sizes.
+
 **New in 1.2.2**
 - **A new start window:** a sheep above the sea now greets you.
 

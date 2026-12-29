@@ -10,9 +10,9 @@ from html import escape
 
 ROOT = pathlib.Path(__file__).parent
 SITE = "https://tools.jnk.io"
-VERSION = {"dibby": "1.2.2", "diffy": "0.6.0"}
+VERSION = {"dibby": "1.2.3", "diffy": "0.6.0"}
 NAME = {"dibby": "Dibby", "diffy": "Diffy"}
-ICON = {"dibby": "/img/dibby.svg", "diffy": "/img/diffy.png"}
+ICON = {"dibby": "/img/dibby.png", "diffy": "/img/diffy.png"}
 LANG = "en"
 
 
