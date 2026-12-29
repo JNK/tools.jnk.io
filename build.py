@@ -3,12 +3,14 @@
 
 Every text is a pair T(english, german), so the two languages can't drift apart.
 """
+import hashlib
+import json
 import pathlib
 from html import escape
 
 ROOT = pathlib.Path(__file__).parent
 SITE = "https://tools.jnk.io"
-VERSION = {"dibby": "1.2.0", "diffy": "0.3.0"}
+VERSION = {"dibby": "1.2.1", "diffy": "0.3.0"}
 NAME = {"dibby": "Dibby", "diffy": "Diffy"}
 LANG = "en"
 
@@ -56,7 +58,7 @@ SPEC = {
         (T("Connects to", "Verbindet mit"), T("MySQL, PostgreSQL, SQLite, Trino, and MySQL through Grafana (read-only)", "MySQL, PostgreSQL, SQLite, Trino und MySQL über Grafana (nur lesend)")),
         (T("Needs", "Benötigt"), T("Apple silicon, macOS 15 or later", "Apple-Chip, macOS 15 oder neuer")),
         (T("Languages", "Sprachen"), T("English, German", "Deutsch, Englisch")),
-        (T("Updates", "Updates"), T("Built in, installed when you quit. For now they need a GitHub token with access to the private repository", "Eingebaut, installiert beim Beenden. Brauchen vorerst ein GitHub-Token mit Zugriff auf das private Repository")),
+        (T("Updates", "Updates"), T("Built in, installed when you quit. A beta channel has new versions first; for now it needs a GitHub token with access to the private repository", "Eingebaut, installiert beim Beenden. Ein Beta-Kanal hat neue Versionen zuerst, braucht aber vorerst ein GitHub-Token mit Zugriff auf das private Repository")),
     ],
     "diffy": [
         (T("Version", "Version"), VERSION["diffy"]),
@@ -363,6 +365,16 @@ def feature_page(a):
   <a class="other {b}" href="{home()}{b}/"><span class="wrap"><img src="/img/{b}.svg" width="72" height="72" alt=""><strong>{NAME[b]}</strong> <span>{TAGLINE[b]}</span></span></a>""")
 
 
+def latest(app):
+    """latest.json tells installed copies which version is public. They work out the address of the zip themselves. Notes are optional."""
+    data = (ROOT / zipped(app).lstrip("/")).read_bytes()
+    about = {"version": VERSION[app], "sha256": hashlib.sha256(data).hexdigest()}
+    notes = ROOT / "notes" / f"{app}-{VERSION[app]}.md"
+    if notes.exists(): about["notes"] = notes.read_text(encoding="utf-8").strip()
+    (ROOT / app / "latest.json").write_text(json.dumps(about, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+for app in NAME: latest(app)
 for LANG in ("en", "de"):
     main_page()
     for app in NAME: feature_page(app)
