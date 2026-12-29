@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dibby: Datenbank-Client für den Mac</title>
-<meta name="description" content="Ein Datenbank-Client, der dir die Zeilen zeigt, bevor du sie änderst. Datenbank-Client für MySQL, PostgreSQL und Trino.">
+<meta name="description" content="Ein Datenbank-Client, der dir die Zeilen zeigt, bevor du sie änderst. Datenbank-Client für MySQL, PostgreSQL, SQLite und Trino.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
@@ -17,7 +17,7 @@
 <meta property="og:locale" content="de_DE">
 <meta property="og:url" content="https://tools.jnk.io/de/dibby/">
 <meta property="og:title" content="Dibby: Datenbank-Client für den Mac">
-<meta property="og:description" content="Ein Datenbank-Client, der dir die Zeilen zeigt, bevor du sie änderst. Datenbank-Client für MySQL, PostgreSQL und Trino.">
+<meta property="og:description" content="Ein Datenbank-Client, der dir die Zeilen zeigt, bevor du sie änderst. Datenbank-Client für MySQL, PostgreSQL, SQLite und Trino.">
 <meta property="og:image" content="https://tools.jnk.io/img/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/style.css?v=3">
@@ -37,6 +37,7 @@
     <li><a href="#top"><span>Dibby</span></a></li>
     <li><a href="#write"><span>Schreiben</span></a></li>
     <li><a href="#query"><span>Abfragen</span></a></li>
+    <li><a href="#notebooks"><span>Notebooks</span></a></li>
     <li><a href="#rows"><span>Zeilen</span></a></li>
     <li><a href="#charts"><span>Diagramme</span></a></li>
     <li><a href="#schema"><span>Schema</span></a></li>
@@ -53,7 +54,7 @@
           <img src="/img/dibby.svg" width="96" height="96" alt="">
           <h1 id="dibby-title">Dibby</h1>
           <p>Ein Datenbank-Client, der dir die Zeilen zeigt, bevor du sie änderst.</p>
-          <div class="actions"><a class="button" href="/downloads/Dibby-1.1.0.zip" download>Dibby laden</a></div>
+          <div class="actions"><a class="button" href="/downloads/Dibby-1.2.0.zip" download>Dibby laden</a></div>
         </div>
         <picture>
         <source srcset="/img/dibby-linked-dark.webp" media="(prefers-color-scheme: dark)">
@@ -94,6 +95,19 @@
         <div><dt>Struktur <kbd>⌘ 4</kbd></dt><dd>Eine lange Konsole wird zur Liste ihrer Befehle, benannt nach dem Kommentar darüber.</dd></div>
         <div><dt>Formatieren <kbd>⌥⌘ L</kbd></dt><dd>Formatiert SQL nach deinen Regeln oder nach denen des Projekts.</dd></div>
         <div><dt>Abfrageprotokoll <kbd>⌘ Y</kbd></dt><dd>Alles, was an einen Server ging, mit Dauer und Zeilenzahl. Durchsuchbar, und sortierbar nach den langsamsten.</dd></div>
+      </dl>
+    </section>
+
+    <section class="group wrap" id="notebooks" aria-labelledby="notebooks-title">
+      <div class="lead">
+        <h2 id="notebooks-title">Die ganze Analyse auf einer Seite</h2>
+        <p>Manche Fragen brauchen mehr als eine Abfrage und mehr als einen Server. Ein Notebook hält Text, SQL und Ergebnisse zusammen.</p>
+      </div>
+      
+      <dl class="items">
+        <div><dt>Text, SQL und Diagramme <kbd>⌃⌘ N</kbd></dt><dd>Jeder Block hat seine eigene Verbindung. Das Notebook ist eine Markdown-Datei in deinem Projekt. Es liest nur, und nichts läuft von selbst los.</dd></div>
+        <div><dt>Datenquellen verknüpfen <kbd>⌘ L</kbd></dt><dd>Nutz die Werte eines Ergebnisses in einer Abfrage auf einem anderen Server, oder verbinde beide Ergebnisse mit einem Join auf deinem Mac.</dd></div>
+        <div><dt>Skripte </dt><dd>Ein paar Zeilen JavaScript machen aus Zeilen andere Zeilen. Ein Skript sieht nur die Zeilen und Eingaben des Notebooks, keine Dateien und kein Netzwerk.</dd></div>
       </dl>
     </section>
 
@@ -138,7 +152,7 @@
       <dl class="items">
         <div><dt>Überall hin <kbd>⌘ K</kbd></dt><dd>Ein Feld findet jede Tabelle, Spalte, Konsole, Ansicht und jeden Befehl.</dd></div>
         <div><dt>Diagramme der Tabellen <kbd>⇧⌘ D</kbd></dt><dd>Tabellen und ihre Fremdschlüssel als Bild, durch das du mit den Pfeiltasten gehst.</dd></div>
-        <div><dt>Schemas vergleichen </dt><dd>Findet Unterschiede zwischen zwei Datenbanken, auch auf verschiedenen Servern, und schreibt das Skript zum Angleichen. Ausführen musst du es selbst. Nur für MySQL.</dd></div>
+        <div><dt>Schemas vergleichen </dt><dd>Findet Unterschiede zwischen zwei Datenbanken, auch auf verschiedenen Servern, und schreibt das Skript zum Angleichen. Ausführen musst du es selbst. Für MySQL, PostgreSQL und SQLite.</dd></div>
         <div><dt>Serveraktivität <kbd>⌥⌘ A</kbd></dt><dd>Wer führt was aus, wie lange, und wer blockiert wen. Abfragen und Verbindungen kannst du dort stoppen. Für MySQL und PostgreSQL.</dd></div>
       </dl>
     </section>
@@ -151,6 +165,7 @@
       
       <dl class="items">
         <div><dt>Einfache Dateien </dt><dd>Konsolen sind .sql-Dateien, sortiert nach Verbindung. Änderungen durch einen Pull oder Branch erscheinen von selbst.</dd></div>
+        <div><dt>Gruppen </dt><dd>Sortiert Verbindungen in Ordner, auch ineinander.</dd></div>
         <div><dt>Aus Dibby committen <kbd>⌥⌘ K</kbd></dt><dd>Änderungen ansehen, Nachricht schreiben, committen und pushen. Dibby committet nur Dateien des Projekts.</dd></div>
         <div><dt>Passwörter bleiben draußen </dt><dd>Sie liegen im Schlüsselbund. Ändert sich die Adresse einer Verbindung in der Datei, fragt Dibby, bevor es das Passwort dorthin schickt.</dd></div>
         <div><dt>Agenten, die fragen </dt><dd>Schalte den MCP-Server ein, und Agenten auf deinem Mac können über freigegebene Verbindungen lesen. Jeder Schreibzugriff öffnet ein Fenster mit dem SQL und den betroffenen Zeilen und wartet auf dich.</dd></div>
@@ -160,11 +175,11 @@
     <section class="group wrap" id="details" aria-labelledby="details-title">
       <div class="lead">
         <h2 id="details-title">Details</h2>
-        <p><a class="get" href="/downloads/Dibby-1.1.0.zip" download>Dibby 1.1.0 laden</a></p>
+        <p><a class="get" href="/downloads/Dibby-1.2.0.zip" download>Dibby 1.2.0 laden</a></p>
       </div>
       <dl class="spec">
-        <div><dt>Version</dt><dd>1.1.0</dd></div>
-        <div><dt>Verbindet mit</dt><dd>MySQL, PostgreSQL, Trino und MySQL über Grafana (nur lesend)</dd></div>
+        <div><dt>Version</dt><dd>1.2.0</dd></div>
+        <div><dt>Verbindet mit</dt><dd>MySQL, PostgreSQL, SQLite, Trino und MySQL über Grafana (nur lesend)</dd></div>
         <div><dt>Benötigt</dt><dd>Apple-Chip, macOS 15 oder neuer</dd></div>
         <div><dt>Sprachen</dt><dd>Deutsch, Englisch</dd></div>
         <div><dt>Updates</dt><dd>Eingebaut, installiert beim Beenden. Brauchen vorerst ein GitHub-Token mit Zugriff auf das private Repository</dd></div>
@@ -177,7 +192,7 @@
 <footer>
   <div class="wrap">
     <p>Zum Installieren den Download entpacken und die App in den Ordner Programme bewegen. Beide Apps sind signiert und von Apple beglaubigt.</p>
-    <p class="links"><a href="/downloads/Dibby-1.1.0.zip" download>Dibby 1.1.0</a> <a href="/downloads/Diffy-0.3.0.zip" download>Diffy 0.3.0</a> <a href="https://github.com/JNK">GitHub</a></p>
+    <p class="links"><a href="/downloads/Dibby-1.2.0.zip" download>Dibby 1.2.0</a> <a href="/downloads/Diffy-0.3.0.zip" download>Diffy 0.3.0</a> <a href="https://github.com/JNK">GitHub</a></p>
   </div>
 </footer>
 </body>

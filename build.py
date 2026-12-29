@@ -8,7 +8,7 @@ from html import escape
 
 ROOT = pathlib.Path(__file__).parent
 SITE = "https://tools.jnk.io"
-VERSION = {"dibby": "1.1.0", "diffy": "0.3.0"}
+VERSION = {"dibby": "1.2.0", "diffy": "0.3.0"}
 NAME = {"dibby": "Dibby", "diffy": "Diffy"}
 LANG = "en"
 
@@ -37,7 +37,7 @@ TAGLINE = {
     "diffy": T("A diff viewer that puts changes in the order they make sense.", "Ein Diff-Viewer, der Änderungen in eine sinnvolle Reihenfolge bringt."),
 }
 SUMMARY = {
-    "dibby": T("Database client for MySQL, PostgreSQL and Trino", "Datenbank-Client für MySQL, PostgreSQL und Trino"),
+    "dibby": T("Database client for MySQL, PostgreSQL, SQLite and Trino", "Datenbank-Client für MySQL, PostgreSQL, SQLite und Trino"),
     "diffy": T("Review, stage and commit git changes, and review pull requests", "Git-Änderungen prüfen, stagen und committen, dazu Pull Requests reviewen"),
 }
 DOWNLOAD = T("Download", "Laden:")
@@ -53,7 +53,7 @@ HERO = {"dibby": "linked", "diffy": "branch"}
 SPEC = {
     "dibby": [
         (T("Version", "Version"), VERSION["dibby"]),
-        (T("Connects to", "Verbindet mit"), T("MySQL, PostgreSQL, Trino, and MySQL through Grafana (read-only)", "MySQL, PostgreSQL, Trino und MySQL über Grafana (nur lesend)")),
+        (T("Connects to", "Verbindet mit"), T("MySQL, PostgreSQL, SQLite, Trino, and MySQL through Grafana (read-only)", "MySQL, PostgreSQL, SQLite, Trino und MySQL über Grafana (nur lesend)")),
         (T("Needs", "Benötigt"), T("Apple silicon, macOS 15 or later", "Apple-Chip, macOS 15 oder neuer")),
         (T("Languages", "Sprachen"), T("English, German", "Deutsch, Englisch")),
         (T("Updates", "Updates"), T("Built in, installed when you quit. For now they need a GitHub token with access to the private repository", "Eingebaut, installiert beim Beenden. Brauchen vorerst ein GitHub-Token mit Zugriff auf das private Repository")),
@@ -116,6 +116,12 @@ GROUPS = {"dibby": [
         (T("Formatting", "Formatieren"), T("Format SQL by your own rules, or by the rules of the project.", "Formatiert SQL nach deinen Regeln oder nach denen des Projekts."), "⌥⌘ L"),
         (T("Query log", "Abfrageprotokoll"), T("Everything that was sent to a server, with duration and row counts. Search it, or sort by the slowest.", "Alles, was an einen Server ging, mit Dauer und Zeilenzahl. Durchsuchbar, und sortierbar nach den langsamsten."), "⌘ Y"),
     ]),
+    ("notebooks", T("Notebooks", "Notebooks"), T("Keep the whole analysis on one page", "Die ganze Analyse auf einer Seite"),
+     T("Some questions take more than one query, and more than one server. A notebook holds the text, the SQL and the results together.", "Manche Fragen brauchen mehr als eine Abfrage und mehr als einen Server. Ein Notebook hält Text, SQL und Ergebnisse zusammen."), None, [
+        (T("Text, SQL and charts", "Text, SQL und Diagramme"), T("Every block has its own connection. The notebook is a Markdown file in your project. It only reads, and nothing runs until you say so.", "Jeder Block hat seine eigene Verbindung. Das Notebook ist eine Markdown-Datei in deinem Projekt. Es liest nur, und nichts läuft von selbst los."), "⌃⌘ N"),
+        (T("Link data sources", "Datenquellen verknüpfen"), T("Use the values of one result in a query on another server, or join both results on your Mac.", "Nutz die Werte eines Ergebnisses in einer Abfrage auf einem anderen Server, oder verbinde beide Ergebnisse mit einem Join auf deinem Mac."), "⌘ L"),
+        (T("Scripts", "Skripte"), T("A few lines of JavaScript turn rows into other rows. A script sees only the rows and inputs of the notebook, no files and no network.", "Ein paar Zeilen JavaScript machen aus Zeilen andere Zeilen. Ein Skript sieht nur die Zeilen und Eingaben des Notebooks, keine Dateien und kein Netzwerk."), ""),
+    ]),
     ("rows", T("Rows", "Zeilen"), T("Follow the data", "Den Daten folgen"),
      T("Rows are rarely interesting alone. Dibby connects them to what belongs to them.", "Einzelne Zeilen sagen selten viel. Dibby verbindet sie mit dem, was dazugehört."), None, [
         (T("Linked tables", "Verknüpfte Tabellen"), T("Select a customer and the orders beside it follow, even on another connection. Dibby suggests links from foreign keys and column names.", "Wähl eine Kundin aus, und die Bestellungen daneben folgen, auch über zwei Verbindungen. Dibby schlägt Verknüpfungen aus Fremdschlüsseln und Spaltennamen vor."), "⌘ L"),
@@ -135,12 +141,13 @@ GROUPS = {"dibby": [
      T("For the first day with an unknown schema, and for the bad day on production.", "Für den ersten Tag mit einem fremden Schema und den schlechten Tag auf Produktion."), None, [
         (T("Go to anything", "Überall hin"), T("One field finds every table, column, console, view and command.", "Ein Feld findet jede Tabelle, Spalte, Konsole, Ansicht und jeden Befehl."), "⌘ K"),
         (T("Diagrams", "Diagramme der Tabellen"), T("Tables and their foreign keys as a picture you can walk through with the arrow keys.", "Tabellen und ihre Fremdschlüssel als Bild, durch das du mit den Pfeiltasten gehst."), "⇧⌘ D"),
-        (T("Compare schemas", "Schemas vergleichen"), T("Find what differs between two databases, also on different servers, and get the script that makes them alike. Running it is up to you. MySQL only.", "Findet Unterschiede zwischen zwei Datenbanken, auch auf verschiedenen Servern, und schreibt das Skript zum Angleichen. Ausführen musst du es selbst. Nur für MySQL."), ""),
+        (T("Compare schemas", "Schemas vergleichen"), T("Find what differs between two databases, also on different servers, and get the script that makes them alike. Running it is up to you. MySQL, PostgreSQL and SQLite.", "Findet Unterschiede zwischen zwei Datenbanken, auch auf verschiedenen Servern, und schreibt das Skript zum Angleichen. Ausführen musst du es selbst. Für MySQL, PostgreSQL und SQLite."), ""),
         (T("Server activity", "Serveraktivität"), T("Who runs what, for how long, and who blocks whom. Stop a query or a connection from there. MySQL and PostgreSQL.", "Wer führt was aus, wie lange, und wer blockiert wen. Abfragen und Verbindungen kannst du dort stoppen. Für MySQL und PostgreSQL."), "⌥⌘ A"),
     ]),
     ("projects", T("Projects", "Projekte"), T("Share queries, keep secrets", "Abfragen teilen, Geheimnisse behalten"),
      T("A Dibby project is a folder. Put it under git and your team has the same connections and queries.", "Ein Dibby-Projekt ist ein Ordner. Leg ihn unter git ab, und dein Team hat dieselben Verbindungen und Abfragen."), None, [
         (T("Plain files", "Einfache Dateien"), T("Consoles are .sql files, sorted by connection. Changes from a pull or another branch show up by themselves.", "Konsolen sind .sql-Dateien, sortiert nach Verbindung. Änderungen durch einen Pull oder Branch erscheinen von selbst."), ""),
+        (T("Groups", "Gruppen"), T("Sort connections into folders, also inside each other.", "Sortiert Verbindungen in Ordner, auch ineinander."), ""),
         (T("Commit from Dibby", "Aus Dibby committen"), T("See what changed, write a message, commit and push. Dibby only ever commits files of the project.", "Änderungen ansehen, Nachricht schreiben, committen und pushen. Dibby committet nur Dateien des Projekts."), "⌥⌘ K"),
         (T("Passwords stay out", "Passwörter bleiben draußen"), T("They are kept in the Keychain. If the address of a connection changes in the file, Dibby asks before it sends the password there.", "Sie liegen im Schlüsselbund. Ändert sich die Adresse einer Verbindung in der Datei, fragt Dibby, bevor es das Passwort dorthin schickt."), ""),
         (T("Agents that ask", "Agenten, die fragen"), T("Switch on the MCP server and agents on your Mac can read through the connections you allow. Each write opens a window with the SQL and the rows it hits, and waits for you.", "Schalte den MCP-Server ein, und Agenten auf deinem Mac können über freigegebene Verbindungen lesen. Jeder Schreibzugriff öffnet ein Fenster mit dem SQL und den betroffenen Zeilen und wartet auf dich."), ""),
@@ -306,7 +313,7 @@ def main_page():
 """
     values = "".join(f"\n      <li><h3>{t}</h3><p>{p}</p></li>" for t, p in VALUES)
     page("", T("JNK: native Mac tools for developers", "JNK: native Mac-Werkzeuge für Entwickler"),
-         T("JNK makes native Mac tools for developers: Dibby, a database client for MySQL, PostgreSQL and Trino, and Diffy, for reviewing and committing git changes.", "JNK macht native Mac-Werkzeuge für Entwickler: Dibby, einen Datenbank-Client für MySQL, PostgreSQL und Trino, und Diffy zum Prüfen und Committen von Git-Änderungen."),
+         T("JNK makes native Mac tools for developers: Dibby, a database client for MySQL, PostgreSQL, SQLite and Trino, and Diffy, for reviewing and committing git changes.", "JNK macht native Mac-Werkzeuge für Entwickler: Dibby, einen Datenbank-Client für MySQL, PostgreSQL, SQLite und Trino, und Diffy zum Prüfen und Committen von Git-Änderungen."),
          "dibby", DOTS_HOME, f"""  <section class="opening wrap">
     <h1>{T("JNK makes native Mac tools for developers.", "JNK macht native Mac-Werkzeuge für Entwickler.")}</h1>
     <p>{T("A software studio with two tools so far: one for the database, one for the diff. Both are fast and made for the keyboard.", "Ein Software-Studio mit bisher zwei Werkzeugen: eins für die Datenbank, eins für den Diff. Beide sind schnell und für die Tastatur gemacht.")}</p>
