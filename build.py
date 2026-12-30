@@ -10,8 +10,9 @@ from html import escape
 
 ROOT = pathlib.Path(__file__).parent
 SITE = "https://tools.jnk.io"
-VERSION = {"dibby": "1.2.1", "diffy": "0.3.0"}
+VERSION = {"dibby": "1.2.1", "diffy": "0.6.0"}
 NAME = {"dibby": "Dibby", "diffy": "Diffy"}
+ICON = {"dibby": "/img/dibby.svg", "diffy": "/img/diffy.png"}
 LANG = "en"
 
 
@@ -62,11 +63,11 @@ SPEC = {
     ],
     "diffy": [
         (T("Version", "Version"), VERSION["diffy"]),
-        (T("Works with", "Arbeitet mit"), T("Any git repository, pull requests on Bitbucket Cloud", "Jedem Git-Repository, Pull Requests auf Bitbucket Cloud")),
+        (T("Works with", "Arbeitet mit"), T("Any git repository, pull requests on Bitbucket Cloud and GitHub", "Jedem Git-Repository, Pull Requests auf Bitbucket Cloud und GitHub")),
         (T("Needs", "Benötigt"), T("macOS 26 or later, git", "macOS 26 oder neuer, git")),
-        (T("Runs on", "Läuft auf"), T("Apple silicon and Intel", "Apple-Chip und Intel")),
+        (T("Runs on", "Läuft auf"), T("Apple silicon", "Apple-Chip")),
         (T("Languages", "Sprachen"), T("English", "Englisch")),
-        (T("Updates", "Updates"), T("Built in. For now they need GitHub's gh with access to the private repository", "Eingebaut. Brauchen vorerst GitHubs gh mit Zugriff auf das private Repository")),
+        (T("Updates", "Updates"), T("Built in, from this website", "Eingebaut, über diese Website")),
     ],
 }
 
@@ -213,7 +214,7 @@ def stage(app, level, more):
     return f"""<div class="stage">
       <div class="wrap">
         <div class="head">
-          <img src="/img/{app}.svg" width="96" height="96" alt="">
+          <img src="{ICON[app]}" width="96" height="96" alt="">
           <{level} id="{app}-title">{NAME[app]}</{level}>
           <p>{TAGLINE[app]}</p>
           <div class="actions"><a class="button" href="{zipped(app)}" download>{T(f"Download {NAME[app]}", f"{NAME[app]} laden")}</a>{second}</div>
@@ -244,7 +245,7 @@ def page(path, title, description, icon, dots, body):
 <link rel="alternate" hreflang="en" href="{SITE}{en}">
 <link rel="alternate" hreflang="de" href="{SITE}{de}">
 <link rel="alternate" hreflang="x-default" href="{SITE}{en}">
-<link rel="icon" href="/img/{icon}.svg" type="image/svg+xml">
+<link rel="icon" href="{ICON[icon]}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="{T("en_US", "de_DE")}">
 <meta property="og:url" content="{SITE}{here}">
@@ -290,7 +291,7 @@ def page(path, title, description, icon, dots, body):
 def main_page():
     tools = "".join(f"""
       <li>
-        <img src="/img/{a}.svg" width="56" height="56" alt="">
+        <img src="{ICON[a]}" width="56" height="56" alt="">
         <h2><a href="{home()}{a}/">{NAME[a]}</a></h2>
         <p>{SUMMARY[a]}</p>
         <a class="get" href="{zipped(a)}" download aria-label="{T(f"Download {NAME[a]} {VERSION[a]}", f"{NAME[a]} {VERSION[a]} laden")}">{T(f"Download {VERSION[a]}", f"{VERSION[a]} laden")}</a>
@@ -362,7 +363,7 @@ def feature_page(a):
       {spec(a)}
     </section>
   </article>
-  <a class="other {b}" href="{home()}{b}/"><span class="wrap"><img src="/img/{b}.svg" width="72" height="72" alt=""><strong>{NAME[b]}</strong> <span>{TAGLINE[b]}</span></span></a>""")
+  <a class="other {b}" href="{home()}{b}/"><span class="wrap"><img src="{ICON[b]}" width="72" height="72" alt=""><strong>{NAME[b]}</strong> <span>{TAGLINE[b]}</span></span></a>""")
 
 
 def latest(app):

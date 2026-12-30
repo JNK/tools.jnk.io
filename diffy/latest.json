@@ -1,4 +1,5 @@
 {
- "version": "0.3.0",
- "sha256": "8936f949b4f075161db7996995b41cde935e264f856b05b28509618cc4a88d8f"
+ "version": "0.6.0",
+ "sha256": "3e696a17316bb5b4a8131b22fabed443b4524bd2e19d8042333eaadd642a2304",
+ "notes": "**New since 0.3.0**\n- **Updates from tools.jnk.io:** no GitHub tool needed. Choose the Beta channel in \"Check for Updates…\" to get versions first, from GitHub.\n- **Moved code:** lines that only moved in or out are shown as such, so the real changes stand out.\n- **PHP:** definitions and usages follow types, Composer packages and Symfony's routes, services, messages and events.\n- **Stashes:** open them as a diff, apply them to any worktree, or drop them, with an Undo.\n- A new icon, and a new picture in the launcher.\n\nNeeds a Mac with Apple silicon."
 }
